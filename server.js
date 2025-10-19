@@ -6,8 +6,8 @@ const app = express();
 
 app.use(bodyParser.json());
 
-// Path to your service account key
-const CREDENTIALS = require('./service-account.json');
+const CREDENTIALS = JSON.parse(process.env.GOOGLE_SERVICE_ACCOUNT_JSON);
+
 
 app.post('/chat', async (req, res) => {
   // Log every incoming POST request for debugging
